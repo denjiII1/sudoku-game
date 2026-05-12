@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+        <title>Sudoku Game</title>
+        <link rel="stylesheet" href="sudoku.css">
+    </head>
+
+    <body>
+        <div class="theme-toggle">
+            <button id="themeBtn" title="Bật/tắt chế độ tối">🌙 Dark</button>
+            <button id="soundBtn" title="Bật/tắt âm thanh">🔊 On</button>
+        </div>
+        <div class="container">
+            <h1>🎮 Sudoku Game</h1>
+            <hr>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <label>⏱️ Thời gian:</label>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <label>❌ Lỗi:</label>
+                    <span id="errors">0/3</span>
+                </div>
+                <div class="stat-item">
+                    <label>📊 Độ khó:</label>
+                    <select id="difficulty" aria-label="Chọn độ khó">
+                        <option value="easy">Dễ</option>
+                        <option value="medium" selected>Trung bình</option>
+                        <option value="hard">Khó</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 9x9 board -->
+            <div id="board" role="grid" aria-label="Bảng Sudoku 9x9"></div>
+            <br>
+            
+            <!-- Numbers 1-9 -->
+            <div id="digits" role="toolbar" aria-label="Chọn chữ số 1-9"></div>
+            <br>
+            
+            <!-- Buttons -->
+            <div class="controls">
+                <button id="hintBtn" title="Lấy gợi ý (G)">💡 Gợi ý</button>
+                <button id="undoBtn" title="Hoàn tác (Ctrl+Z)">↶ Hoàn tác</button>
+                <button id="resetBtn" title="Reset game hiện tại">🔄 Reset</button>
+                <button id="newGameBtn" title="Chơi game mới">🎮 Chơi Mới</button>
+            </div>
+            
+            <div id="loading" class="loading" style="display:none;">⏳ Đang tải...</div>
+            <div id="message" class="message" role="alert" aria-live="polite"></div>
+            
+            <!-- Stats Modal -->
+            <div id="statsModal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <span class="close" id="closeStats">&times;</span>
+                    <h2>📊 Thống Kê</h2>
+                    <div class="stats-info">
+                        <p><strong>🎮 Games chơi:</strong> <span id="gamesPlayed">0</span></p>
+                        <p><strong>🏆 Games thắng:</strong> <span id="gamesWon">0</span></p>
+                        <p><strong>⏱️ Best time:</strong> <span id="bestTime">--:--</span></p>
+                        <p><strong>📈 Win rate:</strong> <span id="winRate">0%</span></p>
+                    </div>
+                    <button id="resetStatsBtn">🗑️ Reset Thống Kê</button>
+                </div>
+            </div>
+            <button id="viewStatsBtn" style="margin-top: 10px; opacity: 0.7; font-size: 12px;">📊 Xem Thống Kê</button>
+        </div>
+
+        <script src="sudoku.js"></script>
+    </body>
+</html>
